@@ -1,0 +1,2318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#132238" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Dinkar Properties & LIC — Mobile CRM</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-muted: #f4f6fa;
+      --navy: #132238;
+      --navy-deep: #0c1726;
+      --navy-light: #1e3554;
+      --gold: #d4a64a;
+      --gold-bright: #f0c975;
+      --gold-soft: #fff6e0;
+      --amber-bg: #ffedd5;
+      --amber-text: #9a3412;
+      --amber-border: #fed7aa;
+      --wa-solid: #1e8e3e;
+      --wa-solid-hover: #177532;
+      --blue-solid: #1a5fc9;
+      --blue-solid-hover: #144ca3;
+      --re: #0d8a5f;
+      --re-soft: #e6f7f0;
+      --lic: #c97a16;
+      --lic-soft: #fff4e2;
+      --danger: #d92d20;
+      --danger-soft: #fee4e2;
+      --text: #111827;
+      --text-sub: #4b5563;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow-card: 0 2px 10px rgba(19, 34, 56, 0.06);
+      --shadow-lg: 0 12px 28px rgba(19, 34, 56, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 88px;
+      min-height: 100vh;
+      line-height: 1.38;
+    }
+
+    /* ================= TOP HEADER (Native App Style) ================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
+      color: #fff;
+      box-shadow: 0 3px 14px rgba(12, 23, 38, 0.22);
+    }
+
+    .header-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 14px 11px;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-info {
+      min-width: 0;
+    }
+    .brand-info h1 {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-info span {
+      display: block;
+      font-size: 11px;
+      color: #b8c7dc;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      width: auto;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(240, 201, 117, 0.45);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select option {
+      background: #132238;
+      color: #ffffff;
+    }
+
+    .bell-btn {
+      position: relative;
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .bell-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--navy);
+    }
+
+    .avatar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, #f0c975, #c49234);
+      color: var(--navy-deep);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Search Row inside Header */
+    .header-search-wrap {
+      padding: 0 14px 12px;
+    }
+    .search-box {
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 9px 34px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-box input:focus {
+      background: rgba(255,255,255,0.16);
+      border-color: rgba(240, 201, 117, 0.65);
+    }
+    .search-box input::placeholder { color: #b8c7dc; }
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: #b8c7dc;
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* ================= SUB-TAB BAR (Video UI White Underline Bar) ================= */
+    .sub-tabs {
+      display: flex;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 107px;
+      z-index: 35;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-tab {
+      flex: 1;
+      min-width: fit-content;
+      padding: 12px 14px;
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .sub-tab.active {
+      color: var(--navy);
+      border-bottom-color: var(--navy);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-view { display: none; }
+    .tab-view.active { display: block; animation: fadeIn 0.15s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= DASHBOARD HERO & KPIs ================= */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, #1d3557 100%);
+      border-radius: var(--radius);
+      padding: 16px;
+      color: #fff;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(19, 34, 56, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      right: -25px;
+      top: -25px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,166,74,0.28) 0%, transparent 70%);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .hero-greeting {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .hero-date {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.1);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .hero-stat-item {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 11px;
+      padding: 9px 4px;
+      cursor: pointer;
+    }
+    .hero-stat-num {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .hero-stat-num.gold { color: var(--gold-bright); }
+    .hero-stat-num.red { color: #fca5a5; }
+    .hero-stat-num.green { color: #6ee7b7; }
+    .hero-stat-lbl {
+      font-size: 10px;
+      color: #cbd5e1;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    /* Quick Action Bar */
+    .quick-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .qa-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qa-re { background: var(--re-soft); color: var(--re); }
+    .qa-lic { background: var(--lic-soft); color: var(--lic); }
+    .qa-vc { background: var(--gold-soft); color: #a16207; }
+
+    /* Section Title */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 10px;
+    }
+    .section-head h2 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .pill-count {
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .pill-count.danger { background: var(--danger); }
+
+    /* ================= VIDEO-INSPIRED CLIENT CARDS ================= */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .client-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #e6eaf0;
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 12px;
+    }
+
+    .client-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      color: #fff;
+    }
+    .av-lic { background: linear-gradient(135deg, #1e3a5f, #3b6ea5); }
+    .av-re { background: linear-gradient(135deg, #0d8a5f, #10b981); }
+
+    .client-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+    .client-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .client-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .dots-btn {
+      background: #f3f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Metric Row (Big Numbers like Video UI) */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+    .metric-col.right {
+      text-align: right;
+    }
+    .metric-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .metric-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+    }
+
+    /* Two Highlight Info Tiles (Neutral + Warm Amber/Red/Green like Video UI) */
+    .info-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .info-tile {
+      border-radius: 11px;
+      padding: 9px 11px;
+      background: var(--surface-muted);
+      border: 1px solid #ebeff5;
+    }
+    .info-tile.warm {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+    .info-tile.danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+    }
+    .info-tile.green {
+      background: var(--re-soft);
+      border-color: #bbf7d0;
+    }
+    .tile-lbl {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 2px;
+    }
+    .info-tile.warm .tile-lbl { color: #9a3412; }
+    .info-tile.danger .tile-lbl { color: #b91c1c; }
+    .info-tile.green .tile-lbl { color: #065f46; }
+    .tile-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .info-tile.warm .tile-val { color: #7c2d12; }
+    .info-tile.danger .tile-val { color: #991b1b; }
+    .info-tile.green .tile-val { color: #064e3b; }
+
+    .note-strip {
+      font-size: 12px;
+      color: var(--text-sub);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      border-left: 3px solid #cbd5e1;
+    }
+
+    /* Two Solid Full-Width Action Buttons (Video UI Signature!) */
+    .card-cta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10.5px 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease;
+    }
+    .cta-btn:active { transform: scale(0.98); }
+    .cta-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .cta-wa {
+      background: var(--wa-solid);
+      box-shadow: 0 2px 6px rgba(30, 142, 62, 0.28);
+    }
+    .cta-blue {
+      background: var(--blue-solid);
+      box-shadow: 0 2px 6px rgba(26, 95, 201, 0.28);
+    }
+
+    /* Portfolio Strip */
+    .portfolio-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--text-sub);
+    }
+    .portfolio-strip strong {
+      color: var(--navy);
+      font-size: 14.5px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 32px 18px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed #cbd5e1;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ================= BOTTOM NAVIGATION ================= */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(19, 34, 56, 0.06);
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 5px 14px;
+      border-radius: 12px;
+    }
+    .nav-item.active {
+      color: var(--navy);
+      background: var(--gold-soft);
+    }
+    .nav-item.active svg {
+      stroke: #b47d19;
+    }
+    .nav-item svg { width: 20px; height: 20px; }
+
+    /* FAB */
+    .fab {
+      position: fixed;
+      right: 16px;
+      bottom: 78px;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--gold-bright);
+      border: 1.5px solid rgba(240, 201, 117, 0.55);
+      box-shadow: 0 8px 20px rgba(19, 34, 56, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 45;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    /* ================= MODALS & ACTION SHEET ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 23, 38, 0.6);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 600px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px 26px;
+      animation: slideUp 0.18s ease-out;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { font-size: 16.5px; font-weight: 800; color: var(--navy); }
+    .close-btn {
+      background: #f3f4f6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 19px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Action Sheet Buttons */
+    .sheet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sheet-btn {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .sheet-btn.danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    /* Form Controls */
+    .seg-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #eef2f7;
+      padding: 4px;
+      border-radius: 11px;
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      padding: 9px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--navy); }
+    textarea { resize: vertical; min-height: 74px; }
+
+    .btn-full {
+      width: 100%;
+      padding: 12px;
+      border-radius: 11px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-gold { background: linear-gradient(135deg, #e2b857, #c28e2c); color: var(--navy-deep); }
+    .btn-soft { background: #f1f5f9; color: var(--navy); border: 1px solid var(--border); padding: 10px; font-size: 12.5px; }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; padding: 10px; font-size: 12.5px; }
+
+    /* Digital Visiting Card */
+    .v-card {
+      background: linear-gradient(145deg, #0c1726 0%, #1a3050 65%, #102036 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 22px 20px;
+      border: 1px solid rgba(240, 201, 117, 0.45);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .v-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: rgba(212, 166, 74, 0.18);
+      border: 1px solid rgba(240, 201, 117, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .v-name { font-size: 22px; font-weight: 800; }
+    .v-role { font-size: 13px; color: #cbd5e1; margin: 2px 0 14px; }
+    .v-services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .v-services span {
+      font-size: 11px;
+      background: rgba(255,255,255,0.11);
+      padding: 4px 9px;
+      border-radius: 6px;
+      color: #e2e8f0;
+    }
+    .v-phone {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Settings */
+    .settings-box {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .settings-box h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: var(--navy);
+    }
+    .helper-text {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy-deep);
+      color: var(--gold-bright);
+      border: 1px solid rgba(240, 201, 117, 0.45);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 200;
+      display: none;
+      box-shadow: var(--shadow-lg);
+      white-space: nowrap;
+    }
+    .toast.show { display: block; }
+
+    /* Print / PDF Report Styling */
+    #printReportArea { display: none; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .app-header, .sub-tabs, .container, .bottom-nav, .fab, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      #printReportArea {
+        display: block !important;
+        padding: 18px;
+        color: #111;
+      }
+      #printReportArea h1 { font-size: 20px; color: #132238; margin-bottom: 4px; }
+      #printReportArea p { font-size: 12px; color: #555; margin-bottom: 14px; }
+      #printReportArea h2 { font-size: 15px; margin: 16px 0 8px; color: #132238; border-bottom: 1.5px solid #132238; padding-bottom: 4px; }
+      #printReportArea table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 12px; }
+      #printReportArea th, #printReportArea td { border: 1px solid #d1d5db; padding: 6px 8px; text-align: left; }
+      #printReportArea th { background: #f3f4f6; font-weight: 700; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="header-main">
+      <div class="brand-left">
+        <!-- Custom Gold House + D Logo (Inspired by Video UI) -->
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 44 44" width="40" height="40" fill="none">
+            <path d="M6 20L22 7L38 20" stroke="#E2B857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M11 18V35H33V18" stroke="#E2B857" stroke-width="2.6" stroke-linejoin="round"/>
+            <text x="22" y="31" text-anchor="middle" fill="#F0C975" font-size="16" font-weight="800" font-family="sans-serif">D</text>
+          </svg>
+        </div>
+        <div class="brand-info">
+          <h1 id="headerBrandName">Dinkar Properties & LIC</h1>
+          <span id="headerSubName">+91 94204 44113 • Real Estate & Insurance</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <select class="lang-select" id="langSelect" onchange="changeLanguage(this.value)" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="mr">मराठी</option>
+          <option value="hi">हिंदी</option>
+        </select>
+        <button class="bell-btn" onclick="openAlertsJump()" title="Due Alerts">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="bell-badge" id="bellCount">0</span>
+        </button>
+        <button class="avatar-btn" id="headerAvatar" onclick="openCardModal()" title="My Visiting Card">D</button>
+      </div>
+    </div>
+
+    <div class="header-search-wrap">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="globalSearch" placeholder="Search client, phone, flat, policy no..." oninput="handleSearchInput()" />
+        <button class="search-clear" id="searchClearBtn" onclick="clearSearch()">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <!-- TAB 1: DASHBOARD -->
+  <section id="tab-dashboard" class="tab-view active">
+    <div class="container">
+      <!-- Executive Hero Card -->
+      <div class="hero-banner">
+        <div class="hero-top">
+          <div class="hero-greeting" id="welcomeGreeting">Namaste, Dinkar</div>
+          <div class="hero-date" id="todayLabel"></div>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item" onclick="switchTab('realestate')">
+            <div class="hero-stat-num green" id="statReTotal">0</div>
+            <div class="hero-stat-lbl" data-i18n="kpiRe">Properties</div>
+          </div>
+          <div class="hero-stat-item" onclick="switchTab('lic')">
+            <div class="hero-stat-num gold" id="statLicTotal">0</div>
+            <div class="hero-stat-lbl" data-i18n="kpiLic">LIC Plans</div>
+          </div>
+          <div class="hero-stat-item" onclick="jumpToLicDue()">
+            <div class="hero-stat-num red" id="statLicDue">0</div>
+            <div class="hero-stat-lbl" data-i18n="kpiLicDue">LIC Due</div>
+          </div>
+          <div class="hero-stat-item" onclick="switchTab('realestate')">
+            <div class="hero-stat-num" id="statReDue">0</div>
+            <div class="hero-stat-lbl" data-i18n="kpiReDue">Follow-up</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="quick-row">
+        <button class="qa-card" onclick="openAddModal('re')">
+          <div class="qa-icon qa-re">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+          </div>
+          <span data-i18n="qaAddRe">+ Property Lead</span>
+        </button>
+        <button class="qa-card" onclick="openAddModal('lic')">
+          <div class="qa-icon qa-lic">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="14"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+          </div>
+          <span data-i18n="qaAddLic">+ LIC Policy</span>
+        </button>
+        <button class="qa-card" onclick="openCardModal()">
+          <div class="qa-icon qa-vc">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="9" x2="10" y2="9"/><line x1="6" y1="13" x2="15" y2="13"/></svg>
+          </div>
+          <span data-i18n="qaCard">Visiting Card</span>
+        </button>
+      </div>
+
+      <!-- LIC Alerts -->
+      <div class="section-head" id="alertsSection">
+        <h2><span data-i18n="secLicAlerts">LIC Renewals & Overdue</span> <span class="pill-count danger" id="dashLicCount">0</span></h2>
+      </div>
+      <div id="dashLicAlerts" class="card-list"></div>
+
+      <!-- Property Follow-ups -->
+      <div class="section-head" style="margin-top:20px;">
+        <h2><span data-i18n="secReAlerts">Property Follow-ups Due</span> <span class="pill-count" id="dashReCount">0</span></h2>
+      </div>
+      <div id="dashReAlerts" class="card-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: REAL ESTATE (With Video-Style White Underline Tabs) -->
+  <section id="tab-realestate" class="tab-view">
+    <div class="sub-tabs" id="reSubTabs">
+      <button class="sub-tab active" onclick="setReFilter('All', this)" data-i18n="fAll">All</button>
+      <button class="sub-tab" onclick="setReFilter('New', this)" data-i18n="fNew">New</button>
+      <button class="sub-tab" onclick="setReFilter('Site Visit', this)" data-i18n="fVisit">Site Visit</button>
+      <button class="sub-tab" onclick="setReFilter('Negotiation', this)" data-i18n="fNeg">Negotiation</button>
+      <button class="sub-tab" onclick="setReFilter('Closed', this)" data-i18n="fClosed">Closed</button>
+    </div>
+    <div class="container">
+      <div class="portfolio-strip">
+        <span data-i18n="rePipeLabel">Active Property Pipeline</span>
+        <strong id="reSummaryText">0 Leads</strong>
+      </div>
+      <div id="reList" class="card-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: LIC / INSURANCE (With Video-Style White Underline Tabs) -->
+  <section id="tab-lic" class="tab-view">
+    <div class="sub-tabs" id="licSubTabs">
+      <button class="sub-tab active" onclick="setLicFilter('All', this)" data-i18n="fAllPolicies">All Policies</button>
+      <button class="sub-tab" onclick="setLicFilter('DueSoon', this)" data-i18n="fDueSoon">Due in 15 Days</button>
+      <button class="sub-tab" onclick="setLicFilter('Overdue', this)" data-i18n="fOverdue">Overdue</button>
+      <button class="sub-tab" onclick="setLicFilter('Active', this)" data-i18n="fActive">Upcoming</button>
+    </div>
+    <div class="container">
+      <div class="portfolio-strip">
+        <span data-i18n="licPremLabel">Total Managed Premium</span>
+        <strong id="licSummaryText">₹0</strong>
+      </div>
+      <div id="licList" class="card-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SETTINGS & EXPORT -->
+  <section id="tab-settings" class="tab-view">
+    <div class="container">
+      <div class="settings-box">
+        <h3 data-i18n="setProfileTitle">Advisor Profile & Branding</h3>
+        <div class="form-group">
+          <label data-i18n="lblBrand">Business / CRM Name</label>
+          <input type="text" id="setBrandName" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lblAgent">Advisor Name</label>
+            <input type="text" id="setAgentName" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="lblPhone">Advisor Mobile</label>
+            <input type="text" id="setAgentPhone" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblLicTpl">LIC Reminder WhatsApp Template</label>
+          <textarea id="setLicTemplate"></textarea>
+          <div class="helper-text">Tags: {name}, {policy}, {plan}, {amount}, {date}, {agent}, {agentPhone}</div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblReTpl">Real Estate Follow-up WhatsApp Template</label>
+          <textarea id="setReTemplate"></textarea>
+          <div class="helper-text">Tags: {name}, {property}, {location}, {budget}, {agent}, {agentPhone}</div>
+        </div>
+        <button class="btn-full btn-navy" onclick="saveSettings()" data-i18n="btnSaveSet">Save Profile & Templates</button>
+      </div>
+
+      <div class="settings-box">
+        <h3 data-i18n="setExportTitle">PDF Report, Google Sheets & Backup</h3>
+        <p class="helper-text" style="margin-bottom:10px;" data-i18n="setExportHelp">
+          Export clean CSV files for Google Sheets/Excel, print a branded PDF report, or download a full backup before changing phones.
+        </p>
+        <button class="btn-full btn-gold" style="margin-bottom:9px;" onclick="printPDFReport()" data-i18n="btnPdf">Download / Print Branded PDF Report</button>
+        <div class="btn-grid">
+          <button class="btn-full btn-soft" onclick="exportCSV('re')">Real Estate CSV</button>
+          <button class="btn-full btn-soft" onclick="exportCSV('lic')">LIC Policies CSV</button>
+          <button class="btn-full btn-soft" onclick="downloadBackupJSON()">Download Backup</button>
+          <button class="btn-full btn-soft" onclick="document.getElementById('restoreFile').click()">Restore Backup</button>
+        </div>
+        <div class="helper-text" id="lastBackupLabel" style="margin-top:8px;"></div>
+        <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="restoreBackupJSON(event)" />
+      </div>
+
+      <div class="settings-box">
+        <h3 data-i18n="setDemoTitle">Demo Data Management</h3>
+        <div class="btn-grid">
+          <button class="btn-full btn-soft" onclick="loadSampleData(false)">Load Sample Data</button>
+          <button class="btn-full btn-danger-soft" onclick="clearAllData()">Clear All Records</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Add Button -->
+  <button class="fab" onclick="openAddModal()" aria-label="Add Client">+</button>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-dashboard" onclick="switchTab('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      <span data-i18n="navHome">Home</span>
+    </button>
+    <button class="nav-item" id="nav-realestate" onclick="switchTab('realestate')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span data-i18n="navRe">Real Estate</span>
+    </button>
+    <button class="nav-item" id="nav-lic" onclick="switchTab('lic')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span data-i18n="navLic">LIC / Ins.</span>
+    </button>
+    <button class="nav-item" id="nav-settings" onclick="switchTab('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span data-i18n="navSet">Settings</span>
+    </button>
+  </nav>
+
+  <!-- 3-DOT ACTION SHEET MODAL -->
+  <div class="modal-backdrop" id="actionSheetModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="sheetTitle">Client Options</h3>
+        <button class="close-btn" onclick="closeActionSheet()">&times;</button>
+      </div>
+      <div class="sheet-list" id="sheetActions"></div>
+    </div>
+  </div>
+
+  <!-- DIGITAL VISITING CARD MODAL -->
+  <div class="modal-backdrop" id="cardModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 data-i18n="vcModalTitle">Digital Visiting Card</h3>
+        <button class="close-btn" onclick="closeCardModal()">&times;</button>
+      </div>
+      <div class="v-card">
+        <div class="v-tag">Verified Property & LIC Advisor</div>
+        <div class="v-name" id="vcName">Dinkar</div>
+        <div class="v-role" id="vcBrand">Dinkar Properties & LIC</div>
+        <div class="v-services">
+          <span>Flats & Residential</span>
+          <span>Plots & Commercial</span>
+          <span>LIC Life Insurance</span>
+          <span>Renewals & Claims</span>
+        </div>
+        <div class="v-phone">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span id="vcPhone">+91 94204 44113</span>
+        </div>
+      </div>
+      <button class="btn-full btn-gold" onclick="shareVisitingCardWA()" data-i18n="btnShareCard">Share Card on WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT CLIENT MODAL -->
+  <div class="modal-backdrop" id="entryModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Add New Client</h3>
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+      </div>
+
+      <div class="seg-control" id="typeSwitcher">
+        <button type="button" class="seg-btn active" id="segRe" onclick="setFormType('re')">Real Estate Lead</button>
+        <button type="button" class="seg-btn" id="segLic" onclick="setFormType('lic')">LIC / Insurance</button>
+      </div>
+
+      <form id="crmForm" onsubmit="handleFormSubmit(event)">
+        <input type="hidden" id="editId" />
+        <input type="hidden" id="entryType" value="re" />
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Client Name *</label>
+            <input type="text" id="fName" required placeholder="e.g., Suresh Verma" />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <input type="tel" id="fPhone" required placeholder="10-digit mobile" />
+          </div>
+        </div>
+
+        <!-- Real Estate Fields -->
+        <div id="reFields">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Lead Category</label>
+              <select id="reLeadType">
+                <option value="Buyer">Buyer</option>
+                <option value="Seller">Seller</option>
+                <option value="Rent / Tenant">Rent / Tenant</option>
+                <option value="Investor">Investor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Property Type</label>
+              <select id="rePropType">
+                <option value="2BHK Flat">2BHK Flat</option>
+                <option value="3BHK Flat">3BHK Flat</option>
+                <option value="1BHK Flat">1BHK Flat</option>
+                <option value="Plot / Land">Plot / Land</option>
+                <option value="House / Villa">House / Villa</option>
+                <option value="Commercial Shop">Commercial Shop</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Preferred Location</label>
+              <input type="text" id="reLocation" placeholder="e.g., Prime Residency" />
+            </div>
+            <div class="form-group">
+              <label>Budget (₹)</label>
+              <input type="text" id="reBudget" placeholder="e.g., 55 Lakh" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Deal Stage</label>
+              <select id="reStatus">
+                <option value="New">New</option>
+                <option value="Site Visit">Site Visit</option>
+                <option value="Negotiation">Negotiation</option>
+                <option value="Closed">Closed</option>
+                <option value="Cold">Cold</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Next Follow-up Date</label>
+              <input type="date" id="reFollowUp" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Lead Source</label>
+            <select id="reSource">
+              <option value="Direct / Walk-in">Direct / Walk-in</option>
+              <option value="Client Reference">Client Reference</option>
+              <option value="WhatsApp / Call">WhatsApp / Call</option>
+              <option value="99acres / MagicBricks">99acres / MagicBricks</option>
+              <option value="Social Media">Social Media</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- LIC Fields -->
+        <div id="licFields" style="display:none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Policy Number</label>
+              <input type="text" id="licPolicyNo" placeholder="e.g., 0141736802135" />
+            </div>
+            <div class="form-group">
+              <label>LIC Plan Name</label>
+              <input type="text" id="licPlan" list="licPlansList" placeholder="e.g., Jeevan Anand" />
+              <datalist id="licPlansList">
+                <option value="Jeevan Anand (915)"></option>
+                <option value="Jeevan Labh (936)"></option>
+                <option value="Jeevan Umang (945)"></option>
+                <option value="Jeevan Utsav (871)"></option>
+                <option value="New Endowment (914)"></option>
+                <option value="Tech Term / Jeevan Amar"></option>
+                <option value="Amritbaal (Child Plan)"></option>
+              </datalist>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Premium Amount (₹)</label>
+              <input type="number" id="licPremium" placeholder="e.g., 12500" />
+            </div>
+            <div class="form-group">
+              <label>Payment Mode</label>
+              <select id="licMode">
+                <option value="Yearly">Yearly</option>
+                <option value="Half-Yearly">Half-Yearly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Monthly">Monthly</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Next Renewal Due Date</label>
+              <input type="date" id="licDueDate" />
+            </div>
+            <div class="form-group">
+              <label>Sum Assured (₹)</label>
+              <input type="text" id="licSumAssured" placeholder="e.g., 10 Lakh" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Notes / Remarks</label>
+          <textarea id="fNotes" placeholder="Site visit notes, family details, preferred call time..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-full btn-navy" id="submitBtn">Save Client</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HIDDEN PRINT / PDF REPORT AREA -->
+  <div id="printReportArea"></div>
+
+  <script>
+    const STORAGE_KEY_RE = 'dinkar_crm_re_v3';
+    const STORAGE_KEY_LIC = 'dinkar_crm_lic_v3';
+    const STORAGE_KEY_SET = 'dinkar_crm_settings_v3';
+
+    const I18N = {
+      en: {
+        langBtn: 'हिंदी',
+        searchPh: 'Search client, phone, flat, policy no...',
+        greet: 'Namaste',
+        kpiRe: 'Properties',
+        kpiLic: 'LIC Plans',
+        kpiLicDue: 'LIC Due',
+        kpiReDue: 'Follow-up',
+        qaAddRe: '+ Property Lead',
+        qaAddLic: '+ LIC Policy',
+        qaCard: 'Visiting Card',
+        secLicAlerts: 'LIC Renewals & Overdue',
+        secReAlerts: 'Property Follow-ups Due',
+        fAll: 'All',
+        fNew: 'New',
+        fVisit: 'Site Visit',
+        fNeg: 'Negotiation',
+        fClosed: 'Closed',
+        fAllPolicies: 'All Policies',
+        fDueSoon: 'Due in 15 Days',
+        fOverdue: 'Overdue',
+        fActive: 'Upcoming',
+        rePipeLabel: 'Active Property Pipeline',
+        licPremLabel: 'Total Managed Premium',
+        navHome: 'Home',
+        navRe: 'Real Estate',
+        navLic: 'LIC / Ins.',
+        navSet: 'Settings',
+        btnSendRem: 'Send Reminder',
+        btnMarkPaid: 'Mark Paid',
+        btnWa: 'WhatsApp',
+        btnCall: 'Call Client',
+        lblSumAssured: 'Sum Assured',
+        lblPremium: 'Premium Amount',
+        lblPayMode: 'Payment Mode',
+        lblNextDue: 'Upcoming Due Date',
+        lblBudget: 'Budget',
+        lblLocation: 'Location',
+        lblStage: 'Deal Stage',
+        lblFollowUp: 'Next Follow-up',
+        setProfileTitle: 'Advisor Profile & Branding',
+        lblBrand: 'Business / CRM Name',
+        lblAgent: 'Advisor Name',
+        lblPhone: 'Advisor Mobile',
+        lblLicTpl: 'LIC Reminder WhatsApp Template',
+        lblReTpl: 'Real Estate Follow-up WhatsApp Template',
+        btnSaveSet: 'Save Profile & Templates',
+        setExportTitle: 'PDF Report, Google Sheets & Backup',
+        setExportHelp: 'Export clean CSV files for Google Sheets/Excel, print a branded PDF report, or download a full backup before changing phones.',
+        btnPdf: 'Download / Print Branded PDF Report',
+        setDemoTitle: 'Demo Data Management',
+        vcModalTitle: 'Digital Visiting Card',
+        btnShareCard: 'Share Card on WhatsApp'
+      },
+      hi: {
+        langBtn: 'EN',
+        searchPh: 'ग्राहक, मोबाइल, फ्लैट, पॉलिसी नंबर खोजें...',
+        greet: 'नमस्ते',
+        kpiRe: 'प्रॉपर्टी लीड्स',
+        kpiLic: 'एलआईसी प्लान',
+        kpiLicDue: 'बकाया LIC',
+        kpiReDue: 'फॉलो-अप',
+        qaAddRe: '+ प्रॉपर्टी लीड',
+        qaAddLic: '+ एलआईसी पॉलिसी',
+        qaCard: 'विजिटिंग कार्ड',
+        secLicAlerts: 'आगामी एलआईसी रिन्यूअल',
+        secReAlerts: 'आज के प्रॉपर्टी फॉलो-अप',
+        fAll: 'सभी',
+        fNew: 'नए',
+        fVisit: 'साइट विजिट',
+        fNeg: 'बातचीत',
+        fClosed: 'डील पक्की',
+        fAllPolicies: 'सभी पॉलिसियां',
+        fDueSoon: '15 दिन में देय',
+        fOverdue: 'बकाया',
+        fActive: 'आगामी',
+        rePipeLabel: 'कुल प्रॉपर्टी लीड्स',
+        licPremLabel: 'कुल प्रीमियम पोर्टफोलियो',
+        navHome: 'होम',
+        navRe: 'प्रॉपर्टी',
+        navLic: 'एलआईसी',
+        navSet: 'सेटिंग्स',
+        btnSendRem: 'रिमाइंडर भेजें',
+        btnMarkPaid: 'पेड मार्क करें',
+        btnWa: 'व्हाट्सएप',
+        btnCall: 'कॉल करें',
+        lblSumAssured: 'बीमा राशि',
+        lblPremium: 'प्रीमियम अमाउंट',
+        lblPayMode: 'प्रीमियम मोड',
+        lblNextDue: 'आगामी देय तिथि',
+        lblBudget: 'बजट',
+        lblLocation: 'लोकेशन',
+        lblStage: 'डील स्टेटस',
+        lblFollowUp: 'अगला फॉलो-अप',
+        setProfileTitle: 'एडवाइजर प्रोफाइल और ब्रांडिंग',
+        lblBrand: 'बिजनेस / CRM नाम',
+        lblAgent: 'एडवाइजर का नाम',
+        lblPhone: 'मोबाइल नंबर',
+        lblLicTpl: 'LIC रिमाइंडर व्हाट्सएप मैसेज',
+        lblReTpl: 'प्रॉपर्टी फॉलो-अप व्हाट्सएप मैसेज',
+        btnSaveSet: 'प्रोफाइल सेव करें',
+        setExportTitle: 'PDF रिपोर्ट, Google Sheets और बैकअप',
+        setExportHelp: 'Google Sheets के लिए CSV डाउनलोड करें, PDF रिपोर्ट प्रिंट करें, या फोन बदलने से पहले बैकअप सेव करें।',
+        btnPdf: 'PDF रिपोर्ट डाउनलोड / प्रिंट करें',
+        setDemoTitle: 'डेमो डेटा कंट्रोल',
+        vcModalTitle: 'डिजिटल विजिटिंग कार्ड',
+        btnShareCard: 'व्हाट्सएप पर कार्ड शेयर करें'
+      },
+      mr: {
+        langBtn: 'मराठी',
+        searchPh: 'ग्राहक, मोबाईल, फ्लॅट, पॉलिसी क्र. शोधा...',
+        greet: 'नमस्कार',
+        kpiRe: 'प्रॉपर्टी लीड्स',
+        kpiLic: 'एलआयसी प्लॅन',
+        kpiLicDue: 'थकीत LIC',
+        kpiReDue: 'फॉलो-अप',
+        qaAddRe: '+ प्रॉपर्टी लीड',
+        qaAddLic: '+ एलआयसी पॉलिसी',
+        qaCard: 'व्हिजिटिंग कार्ड',
+        secLicAlerts: 'आगामी एलआयसी रिन्यूअल',
+        secReAlerts: 'आजचे प्रॉपर्टी फॉलो-अप',
+        fAll: 'सर्व',
+        fNew: 'नवीन',
+        fVisit: 'साईट व्हिजिट',
+        fNeg: 'बोलणी सुरू',
+        fClosed: 'व्यवहार पूर्ण',
+        fAllPolicies: 'सर्व पॉलिसी',
+        fDueSoon: '१५ दिवसांत देय',
+        fOverdue: 'मुदत संपलेली',
+        fActive: 'आगामी',
+        rePipeLabel: 'एकूण प्रॉपर्टी लीड्स',
+        licPremLabel: 'एकूण प्रीमियम पोर्टफोलिओ',
+        navHome: 'होम',
+        navRe: 'प्रॉपर्टी',
+        navLic: 'एलआयसी',
+        navSet: 'सेटिंग्ज',
+        btnSendRem: 'रिमाइंडर पाठवा',
+        btnMarkPaid: 'पेड मार्क करा',
+        btnWa: 'व्हॉट्सॲप',
+        btnCall: 'कॉल करा',
+        lblSumAssured: 'विमा रक्कम',
+        lblPremium: 'प्रीमियम रक्कम',
+        lblPayMode: 'प्रीमियम मोड',
+        lblNextDue: 'पुढील देय तारीख',
+        lblBudget: 'बजेट',
+        lblLocation: 'लोकेशन',
+        lblStage: 'डील स्थिती',
+        lblFollowUp: 'पुढील फॉलो-अप',
+        setProfileTitle: 'सल्लागार प्रोफाइल व ब्रँडिंग',
+        lblBrand: 'व्यवसाय / CRM नाव',
+        lblAgent: 'सल्लागाराचे नाव',
+        lblPhone: 'मोबाईल नंबर',
+        lblLicTpl: 'LIC रिमाइंडर व्हॉट्सॲप मेसेज',
+        lblReTpl: 'प्रॉपर्टी फॉलो-अप व्हॉट्सॲप मेसेज',
+        btnSaveSet: 'प्रोफाइल सेव्ह करा',
+        setExportTitle: 'PDF रिपोर्ट, Google Sheets व बॅकअप',
+        setExportHelp: 'Google Sheets साठी CSV डाउनलोड करा, PDF रिपोर्ट प्रिंट करा किंवा फोन बदलण्यापूर्वी बॅकअप सेव्ह करा.',
+        btnPdf: 'PDF रिपोर्ट डाउनलोड / प्रिंट करा',
+        setDemoTitle: 'डेमो डेटा व्यवस्थापन',
+        vcModalTitle: 'डिजिटल व्हिजिटिंग कार्ड',
+        btnShareCard: 'व्हॉट्सॲपवर कार्ड शेअर करा'
+      }
+    };
+
+    let reClients = [];
+    let licClients = [];
+    let settings = {
+      brandName: 'Dinkar Properties & LIC',
+      agentName: 'Dinkar',
+      agentPhone: '+91 94204 44113',
+      lang: 'en',
+      lastBackup: '',
+      licTemplate: 'Namaste {name} ji, this is a gentle reminder from {agent} ({agentPhone}) that your LIC policy ({plan}, Policy No: {policy}) premium of ₹{amount} is due on {date}. Please reply if you need assistance with payment.',
+      reTemplate: 'Namaste {name} ji, this is {agent} ({agentPhone}). Following up regarding your requirement for a {property} in {location} (Budget: ₹{budget}). I have shortlisted a few great options for you. When is a good time to talk?'
+    };
+
+    let currentTab = 'dashboard';
+    let reFilter = 'All';
+    let licFilter = 'All';
+
+    function t(key) {
+      return (I18N[settings.lang || 'en'] || I18N.en)[key] || key;
+    }
+
+    function todayStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().split('T')[0];
+    }
+
+    function daysUntil(dateStr) {
+      if (!dateStr) return 9999;
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const target = new Date(dateStr + 'T00:00:00');
+      return Math.round((target - now) / (1000 * 60 * 60 * 24));
+    }
+
+    function getLocale() {
+      if (settings.lang === 'mr') return 'mr-IN';
+      if (settings.lang === 'hi') return 'hi-IN';
+      return 'en-IN';
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return 'Not set';
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString(getLocale(), {
+        day: 'numeric', month: 'short', year: 'numeric'
+      });
+    }
+
+    function getInitials(name) {
+      const parts = (name || 'C').trim().split(/\s+/);
+      return ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'C';
+    }
+
+    function cleanPhoneForWA(phone) {
+      const digits = (phone || '').replace(/\D/g, '');
+      if (digits.length === 10) return '91' + digits;
+      return digits;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function changeLanguage(lang) {
+      settings.lang = lang;
+      localStorage.setItem(STORAGE_KEY_SET, JSON.stringify(settings));
+      applySettingsToUI();
+      renderAll();
+      const toastMap = {
+        en: 'Switched to English',
+        mr: 'भाषा मराठीमध्ये बदलली आहे',
+        hi: 'भाषा हिंदी में बदल गई'
+      };
+      showToast(toastMap[lang] || 'Language updated');
+    }
+
+    function loadData() {
+      // Carry over v2 data if v3 is empty
+      const savedSet = localStorage.getItem(STORAGE_KEY_SET) || localStorage.getItem('dinkar_crm_settings_v2');
+      if (savedSet) {
+        try { settings = { ...settings, ...JSON.parse(savedSet) }; } catch (e) {}
+      }
+      const savedRe = localStorage.getItem(STORAGE_KEY_RE) || localStorage.getItem('dinkar_crm_re_v2');
+      const savedLic = localStorage.getItem(STORAGE_KEY_LIC) || localStorage.getItem('dinkar_crm_lic_v2');
+
+      if (!savedRe && !savedLic) {
+        loadSampleData(true);
+      } else {
+        reClients = savedRe ? JSON.parse(savedRe) : [];
+        licClients = savedLic ? JSON.parse(savedLic) : [];
+        saveData();
+      }
+      applySettingsToUI();
+      renderAll();
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY_RE, JSON.stringify(reClients));
+      localStorage.setItem(STORAGE_KEY_LIC, JSON.stringify(licClients));
+    }
+
+    function applySettingsToUI() {
+      const brand = settings.brandName || 'Dinkar Properties & LIC';
+      const agent = settings.agentName || 'Dinkar';
+      const phone = settings.agentPhone || '+91 94204 44113';
+
+      document.title = brand + ' — Mobile CRM';
+      document.getElementById('headerBrandName').textContent = brand;
+      document.getElementById('headerSubName').textContent = `${phone} • Real Estate & Insurance`;
+      document.getElementById('headerAvatar').textContent = agent.charAt(0).toUpperCase();
+      document.getElementById('welcomeGreeting').textContent = `${t('greet')}, ${agent}`;
+      document.getElementById('langSelect').value = settings.lang || 'en';
+      document.getElementById('globalSearch').placeholder = t('searchPh');
+
+      document.getElementById('todayLabel').textContent = new Date().toLocaleDateString(
+        getLocale(),
+        { weekday: 'short', day: 'numeric', month: 'short' }
+      );
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      document.getElementById('vcName').textContent = agent;
+      document.getElementById('vcBrand').textContent = brand;
+      document.getElementById('vcPhone').textContent = phone;
+
+      document.getElementById('setBrandName').value = brand;
+      document.getElementById('setAgentName').value = agent;
+      document.getElementById('setAgentPhone').value = phone;
+      document.getElementById('setLicTemplate').value = settings.licTemplate || '';
+      document.getElementById('setReTemplate').value = settings.reTemplate || '';
+      document.getElementById('lastBackupLabel').textContent = settings.lastBackup
+        ? `Last backup: ${settings.lastBackup}`
+        : 'No backup downloaded yet.';
+    }
+
+    function saveSettings() {
+      settings.brandName = document.getElementById('setBrandName').value.trim() || 'Dinkar Properties & LIC';
+      settings.agentName = document.getElementById('setAgentName').value.trim() || 'Dinkar';
+      settings.agentPhone = document.getElementById('setAgentPhone').value.trim() || '+91 94204 44113';
+      settings.licTemplate = document.getElementById('setLicTemplate').value.trim();
+      settings.reTemplate = document.getElementById('setReTemplate').value.trim();
+      localStorage.setItem(STORAGE_KEY_SET, JSON.stringify(settings));
+      applySettingsToUI();
+      showToast('Settings saved!');
+    }
+
+    function loadSampleData(silent = false) {
+      reClients = [
+        {
+          id: 're_' + Date.now() + '_1',
+          name: 'Amit Deshmukh',
+          phone: '9822113344',
+          leadType: 'Buyer',
+          propType: '3BHK Flat',
+          location: 'Prime Residency Phase 2',
+          budget: '72 Lakh',
+          status: 'Site Visit',
+          source: 'Client Reference',
+          followUp: todayStr(0),
+          notes: 'Visited 5th floor east-facing flat. Wants to revisit with family on Sunday.'
+        },
+        {
+          id: 're_' + Date.now() + '_2',
+          name: 'Sneha Kulkarni',
+          phone: '9890556677',
+          leadType: 'Buyer',
+          propType: '2BHK Flat',
+          location: 'Green Park Extension',
+          budget: '48 Lakh',
+          status: 'Negotiation',
+          source: 'Direct / Walk-in',
+          followUp: todayStr(2),
+          notes: 'Home loan pre-approved. Ready for token at ₹46.5 Lakh.'
+        }
+      ];
+      licClients = [
+        {
+          id: 'lic_' + Date.now() + '_1',
+          name: 'Suresh Verma',
+          phone: '9765443322',
+          policyNo: '0141736802135',
+          plan: 'Jeevan Anand (915)',
+          premium: 12500,
+          mode: 'Yearly',
+          dueDate: todayStr(4),
+          sumAssured: '10 Lakh',
+          notes: 'Prefers UPI renewal link on WhatsApp.'
+        },
+        {
+          id: 'lic_' + Date.now() + '_2',
+          name: 'Meena Sharma',
+          phone: '9823009988',
+          policyNo: '941028374',
+          plan: 'Jeevan Labh (936)',
+          premium: 9600,
+          mode: 'Half-Yearly',
+          dueDate: todayStr(-2),
+          sumAssured: '5 Lakh',
+          notes: 'Grace period active. Call after 6 PM.'
+        }
+      ];
+      saveData();
+      renderAll();
+      if (!silent) showToast('Sample clients loaded!');
+    }
+
+    function clearAllData() {
+      if (!confirm('Delete all Real Estate and LIC records? Download a backup first if needed.')) return;
+      reClients = [];
+      licClients = [];
+      saveData();
+      renderAll();
+      showToast('All records cleared.');
+    }
+
+    // Navigation
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('nav-' + tab).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openAlertsJump() {
+      switchTab('dashboard');
+      setTimeout(() => {
+        document.getElementById('alertsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
+    function jumpToLicDue() {
+      switchTab('lic');
+      const tabs = document.querySelectorAll('#licSubTabs .sub-tab');
+      setLicFilter('DueSoon', tabs[1]);
+    }
+
+    function handleSearchInput() {
+      const val = document.getElementById('globalSearch').value;
+      document.getElementById('searchClearBtn').style.display = val ? 'block' : 'none';
+      renderAll();
+    }
+
+    function clearSearch() {
+      document.getElementById('globalSearch').value = '';
+      document.getElementById('searchClearBtn').style.display = 'none';
+      renderAll();
+    }
+
+    function setReFilter(val, btn) {
+      reFilter = val;
+      document.querySelectorAll('#reSubTabs .sub-tab').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderRealEstate();
+    }
+
+    function setLicFilter(val, btn) {
+      licFilter = val;
+      document.querySelectorAll('#licSubTabs .sub-tab').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderLIC();
+    }
+
+    // WhatsApp Links
+    function buildReWhatsApp(c) {
+      const msg = (settings.reTemplate || '')
+        .replace(/\{name\}/g, c.name || '')
+        .replace(/\{property\}/g, c.propType || 'property')
+        .replace(/\{location\}/g, c.location || 'your area')
+        .replace(/\{budget\}/g, c.budget || 'your budget')
+        .replace(/\{agent\}/g, settings.agentName || 'Dinkar')
+        .replace(/\{agentPhone\}/g, settings.agentPhone || '+91 94204 44113');
+      return `https://wa.me/${cleanPhoneForWA(c.phone)}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function buildLicWhatsApp(c) {
+      const msg = (settings.licTemplate || '')
+        .replace(/\{name\}/g, c.name || '')
+        .replace(/\{policy\}/g, c.policyNo || 'N/A')
+        .replace(/\{plan\}/g, c.plan || 'LIC Policy')
+        .replace(/\{amount\}/g, Number(c.premium || 0).toLocaleString('en-IN'))
+        .replace(/\{date\}/g, formatDate(c.dueDate))
+        .replace(/\{agent\}/g, settings.agentName || 'Dinkar')
+        .replace(/\{agentPhone\}/g, settings.agentPhone || '+91 94204 44113');
+      return `https://wa.me/${cleanPhoneForWA(c.phone)}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function shareVisitingCardWA() {
+      let msg;
+      if (settings.lang === 'mr') {
+        msg =
+          `*${settings.brandName}*\n` +
+          `सल्लागार: *${settings.agentName}*\n` +
+          `मोबाईल / व्हॉट्सॲप: *${settings.agentPhone}*\n\n` +
+          `आमच्या सेवा:\n` +
+          `• फ्लॅट्स, प्लॉट्स व प्रॉपर्टी खरेदी-विक्री\n` +
+          `• LIC जीवन विमा, बाल विमा व पेन्शन प्लॅन्स\n` +
+          `• पॉलिसी रिन्यूअल व क्लेम सहाय्य\n\n` +
+          `माझा नंबर सेव्ह करा आणि कधीही कॉल किंवा मेसेज करा!`;
+      } else {
+        msg =
+          `*${settings.brandName}*\n` +
+          `Advisor: *${settings.agentName}*\n` +
+          `Mobile / WhatsApp: *${settings.agentPhone}*\n\n` +
+          `Services:\n` +
+          `• Flats, Plots & Property Buying / Selling\n` +
+          `• LIC Life Insurance, Child & Retirement Plans\n` +
+          `• Policy Renewals & Claim Assistance\n\n` +
+          `Save my number and feel free to call or message anytime!`;
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // SVG Icons
+    const ICON_WA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>`;
+    const ICON_CALL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+    const ICON_CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const ICON_DOTS = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>`;
+
+    // VIDEO-STYLE CARD BUILDERS
+    function createLicCardHTML(c) {
+      const d = daysUntil(c.dueDate);
+      let dueTileClass = 'warm';
+      let dueText = formatDate(c.dueDate);
+      if (d < 0) {
+        dueTileClass = 'danger';
+        dueText = `${formatDate(c.dueDate)} (${Math.abs(d)}d late)`;
+      } else if (d === 0) {
+        dueTileClass = 'danger';
+        dueText = 'Due Today';
+      } else if (d > 15) {
+        dueTileClass = 'green';
+      }
+
+      return `
+        <div class="client-card">
+          <div class="card-header">
+            <div class="client-avatar av-lic">${getInitials(c.name)}</div>
+            <div class="client-title-wrap">
+              <div class="client-title">${escapeHtml(c.name)}${c.plan ? ' - ' + escapeHtml(c.plan) : ''}</div>
+              <div class="client-subtitle">Policy #${escapeHtml(c.policyNo || 'N/A')} • ${escapeHtml(c.phone)}</div>
+            </div>
+            <button class="dots-btn" onclick="openActionSheet('lic','${c.id}')" aria-label="More options">${ICON_DOTS}</button>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-col">
+              <div class="metric-label">${t('lblSumAssured')}</div>
+              <div class="metric-val">₹${escapeHtml(c.sumAssured || '-')}</div>
+            </div>
+            <div class="metric-col right">
+              <div class="metric-label">${t('lblPremium')}</div>
+              <div class="metric-val">₹${Number(c.premium || 0).toLocaleString('en-IN')}</div>
+            </div>
+          </div>
+
+          <div class="info-tiles">
+            <div class="info-tile">
+              <div class="tile-lbl">${t('lblPayMode')}</div>
+              <div class="tile-val">${escapeHtml(c.mode || 'Yearly')}</div>
+            </div>
+            <div class="info-tile ${dueTileClass}">
+              <div class="tile-lbl">${t('lblNextDue')}</div>
+              <div class="tile-val">${dueText}</div>
+            </div>
+          </div>
+
+          ${c.notes ? `<div class="note-strip">${escapeHtml(c.notes)}</div>` : ''}
+
+          <div class="card-cta-row">
+            <a class="cta-btn cta-wa" href="${buildLicWhatsApp(c)}" target="_blank">${ICON_WA} ${t('btnSendRem')}</a>
+            <button class="cta-btn cta-blue" onclick="markLicPaid('${c.id}')">${ICON_CHECK} ${t('btnMarkPaid')}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function createReCardHTML(c) {
+      const d = daysUntil(c.followUp);
+      let fuClass = 'warm';
+      let fuText = formatDate(c.followUp);
+      if (c.status === 'Closed') {
+        fuClass = 'green';
+        fuText = 'Deal Closed';
+      } else if (d < 0) {
+        fuClass = 'danger';
+        fuText = `${formatDate(c.followUp)} (${Math.abs(d)}d late)`;
+      } else if (d === 0) {
+        fuClass = 'danger';
+        fuText = 'Today';
+      }
+
+      return `
+        <div class="client-card">
+          <div class="card-header">
+            <div class="client-avatar av-re">${getInitials(c.name)}</div>
+            <div class="client-title-wrap">
+              <div class="client-title">${escapeHtml(c.name)} - ${escapeHtml(c.propType)}</div>
+              <div class="client-subtitle">${escapeHtml(c.leadType)} • ${escapeHtml(c.phone)}</div>
+            </div>
+            <button class="dots-btn" onclick="openActionSheet('re','${c.id}')" aria-label="More options">${ICON_DOTS}</button>
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-col">
+              <div class="metric-label">${t('lblLocation')}</div>
+              <div class="metric-val" style="font-size:14.5px;">${escapeHtml(c.location || '-')}</div>
+            </div>
+            <div class="metric-col right">
+              <div class="metric-label">${t('lblBudget')}</div>
+              <div class="metric-val">₹${escapeHtml(c.budget || '-')}</div>
+            </div>
+          </div>
+
+          <div class="info-tiles">
+            <div class="info-tile">
+              <div class="tile-lbl">${t('lblStage')}</div>
+              <div class="tile-val">${escapeHtml(c.status)}</div>
+            </div>
+            <div class="info-tile ${fuClass}">
+              <div class="tile-lbl">${t('lblFollowUp')}</div>
+              <div class="tile-val">${fuText}</div>
+            </div>
+          </div>
+
+          ${c.notes ? `<div class="note-strip">${escapeHtml(c.notes)}</div>` : ''}
+
+          <div class="card-cta-row">
+            <a class="cta-btn cta-wa" href="${buildReWhatsApp(c)}" target="_blank">${ICON_WA} ${t('btnWa')}</a>
+            <a class="cta-btn cta-blue" href="tel:${escapeHtml(c.phone)}">${ICON_CALL} ${t('btnCall')}</a>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3-Dot Action Sheet
+    function openActionSheet(type, id) {
+      const list = type === 're' ? reClients : licClients;
+      const c = list.find(x => x.id === id);
+      if (!c) return;
+
+      document.getElementById('sheetTitle').textContent = c.name;
+      let html = `
+        <a class="sheet-btn" href="tel:${escapeHtml(c.phone)}" onclick="closeActionSheet()">📞 Call ${escapeHtml(c.phone)}</a>
+      `;
+      if (type === 're') {
+        html += `<button class="sheet-btn" onclick="closeActionSheet(); snoozeFollowUp('${id}', 3)">📅 Snooze Follow-up (+3 Days)</button>`;
+      }
+      html += `
+        <button class="sheet-btn" onclick="closeActionSheet(); editEntry('${type}','${id}')">✏️ Edit Details</button>
+        <button class="sheet-btn danger" onclick="closeActionSheet(); deleteEntry('${type}','${id}')">🗑️ Delete Client</button>
+      `;
+      document.getElementById('sheetActions').innerHTML = html;
+      document.getElementById('actionSheetModal').classList.add('open');
+    }
+
+    function closeActionSheet() {
+      document.getElementById('actionSheetModal').classList.remove('open');
+    }
+
+    // Actions
+    function snoozeFollowUp(id, days) {
+      const idx = reClients.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      reClients[idx].followUp = todayStr(days);
+      saveData();
+      renderAll();
+      showToast(`Follow-up moved to ${formatDate(reClients[idx].followUp)}`);
+    }
+
+    function markLicPaid(id) {
+      const idx = licClients.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      const c = licClients[idx];
+      if (!confirm(`Confirm ₹${Number(c.premium || 0).toLocaleString('en-IN')} paid by ${c.name}? Due date will advance (${c.mode}).`)) return;
+
+      const baseDate = c.dueDate ? new Date(c.dueDate + 'T00:00:00') : new Date();
+      if (c.mode === 'Yearly') baseDate.setFullYear(baseDate.getFullYear() + 1);
+      else if (c.mode === 'Half-Yearly') baseDate.setMonth(baseDate.getMonth() + 6);
+      else if (c.mode === 'Quarterly') baseDate.setMonth(baseDate.getMonth() + 3);
+      else if (c.mode === 'Monthly') baseDate.setMonth(baseDate.getMonth() + 1);
+
+      c.dueDate = baseDate.toISOString().split('T')[0];
+      saveData();
+      renderAll();
+      showToast('Paid! Next due: ' + formatDate(c.dueDate));
+    }
+
+    // Renderers
+    function getSearchQuery() {
+      return (document.getElementById('globalSearch').value || '').trim().toLowerCase();
+    }
+
+    function matchesSearch(obj, q) {
+      if (!q) return true;
+      return Object.values(obj).some(v => String(v || '').toLowerCase().includes(q));
+    }
+
+    function renderDashboard() {
+      const q = getSearchQuery();
+      const dueLic = licClients
+        .filter(c => daysUntil(c.dueDate) <= 15 && matchesSearch(c, q))
+        .sort((a, b) => daysUntil(a.dueDate) - daysUntil(b.dueDate));
+
+      const dueRe = reClients
+        .filter(c => c.status !== 'Closed' && c.status !== 'Cold' && c.followUp && daysUntil(c.followUp) <= 1 && matchesSearch(c, q))
+        .sort((a, b) => daysUntil(a.followUp) - daysUntil(b.followUp));
+
+      document.getElementById('statReTotal').textContent = reClients.length;
+      document.getElementById('statLicTotal').textContent = licClients.length;
+      document.getElementById('statLicDue').textContent = dueLic.length;
+      document.getElementById('statReDue').textContent = dueRe.length;
+
+      const totalAlerts = dueLic.length + dueRe.length;
+      const bell = document.getElementById('bellCount');
+      bell.textContent = totalAlerts;
+      bell.style.display = totalAlerts > 0 ? 'flex' : 'none';
+
+      document.getElementById('dashLicCount').textContent = dueLic.length;
+      document.getElementById('dashReCount').textContent = dueRe.length;
+
+      document.getElementById('dashLicAlerts').innerHTML = dueLic.length
+        ? dueLic.map(createLicCardHTML).join('')
+        : `<div class="empty-state">All clear — no LIC renewals due in the next 15 days.</div>`;
+
+      document.getElementById('dashReAlerts').innerHTML = dueRe.length
+        ? dueRe.map(createReCardHTML).join('')
+        : `<div class="empty-state">All caught up — no property follow-ups due today.</div>`;
+    }
+
+    function renderRealEstate() {
+      const q = getSearchQuery();
+      const list = reClients.filter(c => {
+        if (reFilter !== 'All' && c.status !== reFilter) return false;
+        return matchesSearch(c, q);
+      });
+      document.getElementById('reSummaryText').textContent = `${list.length} ${list.length === 1 ? 'Lead' : 'Leads'}`;
+      document.getElementById('reList').innerHTML = list.length
+        ? list.map(createReCardHTML).join('')
+        : `<div class="empty-state">No Real Estate leads found. Tap + to add one.</div>`;
+    }
+
+    function renderLIC() {
+      const q = getSearchQuery();
+      const list = licClients.filter(c => {
+        const d = daysUntil(c.dueDate);
+        if (licFilter === 'DueSoon' && !(d >= 0 && d <= 15)) return false;
+        if (licFilter === 'Overdue' && !(d < 0)) return false;
+        if (licFilter === 'Active' && !(d >= 0)) return false;
+        return matchesSearch(c, q);
+      }).sort((a, b) => daysUntil(a.dueDate) - daysUntil(b.dueDate));
+
+      const sumPrem = list.reduce((s, c) => s + Number(c.premium || 0), 0);
+      document.getElementById('licSummaryText').textContent = `₹${sumPrem.toLocaleString('en-IN')} (${list.length})`;
+      document.getElementById('licList').innerHTML = list.length
+        ? list.map(createLicCardHTML).join('')
+        : `<div class="empty-state">No LIC policies found. Tap + to add one.</div>`;
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderRealEstate();
+      renderLIC();
+    }
+
+    // Modals
+    function openCardModal() { document.getElementById('cardModal').classList.add('open'); }
+    function closeCardModal() { document.getElementById('cardModal').classList.remove('open'); }
+
+    function openAddModal(forceType) {
+      document.getElementById('crmForm').reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('modalTitle').textContent = 'Add New Client';
+      document.getElementById('submitBtn').textContent = 'Save Client';
+      document.getElementById('typeSwitcher').style.display = 'grid';
+
+      const defaultType = forceType || (currentTab === 'lic' ? 'lic' : 're');
+      setFormType(defaultType);
+      document.getElementById('reFollowUp').value = todayStr(1);
+      document.getElementById('licDueDate').value = todayStr(30);
+      document.getElementById('entryModal').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('entryModal').classList.remove('open'); }
+
+    function setFormType(type) {
+      document.getElementById('entryType').value = type;
+      document.getElementById('segRe').classList.toggle('active', type === 're');
+      document.getElementById('segLic').classList.toggle('active', type === 'lic');
+      document.getElementById('reFields').style.display = type === 're' ? 'block' : 'none';
+      document.getElementById('licFields').style.display = type === 'lic' ? 'block' : 'none';
+    }
+
+    function editEntry(type, id) {
+      const list = type === 're' ? reClients : licClients;
+      const c = list.find(x => x.id === id);
+      if (!c) return;
+
+      document.getElementById('editId').value = id;
+      document.getElementById('modalTitle').textContent = type === 're' ? 'Edit Real Estate Lead' : 'Edit LIC Policy';
+      document.getElementById('submitBtn').textContent = 'Update Record';
+      document.getElementById('typeSwitcher').style.display = 'none';
+      setFormType(type);
+
+      document.getElementById('fName').value = c.name || '';
+      document.getElementById('fPhone').value = c.phone || '';
+      document.getElementById('fNotes').value = c.notes || '';
+
+      if (type === 're') {
+        document.getElementById('reLeadType').value = c.leadType || 'Buyer';
+        document.getElementById('rePropType').value = c.propType || '2BHK Flat';
+        document.getElementById('reLocation').value = c.location || '';
+        document.getElementById('reBudget').value = c.budget || '';
+        document.getElementById('reStatus').value = c.status || 'New';
+        document.getElementById('reFollowUp').value = c.followUp || '';
+        document.getElementById('reSource').value = c.source || 'Direct / Walk-in';
+      } else {
+        document.getElementById('licPolicyNo').value = c.policyNo || '';
+        document.getElementById('licPlan').value = c.plan || '';
+        document.getElementById('licPremium').value = c.premium || '';
+        document.getElementById('licMode').value = c.mode || 'Yearly';
+        document.getElementById('licDueDate').value = c.dueDate || '';
+        document.getElementById('licSumAssured').value = c.sumAssured || '';
+      }
+      document.getElementById('entryModal').classList.add('open');
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const type = document.getElementById('entryType').value;
+      const base = {
+        id: id || (type + '_' + Date.now()),
+        name: document.getElementById('fName').value.trim(),
+        phone: document.getElementById('fPhone').value.trim(),
+        notes: document.getElementById('fNotes').value.trim()
+      };
+
+      if (type === 're') {
+        const record = {
+          ...base,
+          leadType: document.getElementById('reLeadType').value,
+          propType: document.getElementById('rePropType').value,
+          location: document.getElementById('reLocation').value.trim(),
+          budget: document.getElementById('reBudget').value.trim(),
+          status: document.getElementById('reStatus').value,
+          followUp: document.getElementById('reFollowUp').value,
+          source: document.getElementById('reSource').value
+        };
+        reClients = id ? reClients.map(c => c.id === id ? record : c) : [record, ...reClients];
+      } else {
+        const record = {
+          ...base,
+          policyNo: document.getElementById('licPolicyNo').value.trim(),
+          plan: document.getElementById('licPlan').value.trim(),
+          premium: Number(document.getElementById('licPremium').value || 0),
+          mode: document.getElementById('licMode').value,
+          dueDate: document.getElementById('licDueDate').value,
+          sumAssured: document.getElementById('licSumAssured').value.trim()
+        };
+        licClients = id ? licClients.map(c => c.id === id ? record : c) : [record, ...licClients];
+      }
+
+      saveData();
+      renderAll();
+      closeModal();
+      showToast(id ? 'Updated!' : 'Client saved!');
+    }
+
+    function deleteEntry(type, id) {
+      if (!confirm('Delete this client record?')) return;
+      if (type === 're') reClients = reClients.filter(c => c.id !== id);
+      else licClients = licClients.filter(c => c.id !== id);
+      saveData();
+      renderAll();
+      showToast('Record deleted.');
+    }
+
+    // Export, PDF Print & Backup
+    function printPDFReport() {
+      const reRows = reClients.map(c => `
+        <tr>
+          <td>${escapeHtml(c.name)}</td>
+          <td>${escapeHtml(c.phone)}</td>
+          <td>${escapeHtml(c.propType)} (${escapeHtml(c.leadType)})</td>
+          <td>${escapeHtml(c.location)}</td>
+          <td>₹${escapeHtml(c.budget)}</td>
+          <td>${escapeHtml(c.status)}</td>
+          <td>${formatDate(c.followUp)}</td>
+        </tr>`).join('') || '<tr><td colspan="7">No Real Estate leads.</td></tr>';
+
+      const licRows = licClients.map(c => `
+        <tr>
+          <td>${escapeHtml(c.name)}</td>
+          <td>${escapeHtml(c.phone)}</td>
+          <td>${escapeHtml(c.policyNo)}</td>
+          <td>${escapeHtml(c.plan)}</td>
+          <td>₹${Number(c.premium || 0).toLocaleString('en-IN')} (${escapeHtml(c.mode)})</td>
+          <td>₹${escapeHtml(c.sumAssured)}</td>
+          <td>${formatDate(c.dueDate)}</td>
+        </tr>`).join('') || '<tr><td colspan="7">No LIC policies.</td></tr>';
+
+      document.getElementById('printReportArea').innerHTML = `
+        <h1>${escapeHtml(settings.brandName)} — Client Report</h1>
+        <p>Advisor: ${escapeHtml(settings.agentName)} | Mobile: ${escapeHtml(settings.agentPhone)} | Generated: ${new Date().toLocaleDateString('en-IN')}</p>
+        <h2>LIC / Insurance Policies (${licClients.length})</h2>
+        <table>
+          <thead><tr><th>Client</th><th>Phone</th><th>Policy No</th><th>Plan</th><th>Premium</th><th>Sum Assured</th><th>Due Date</th></tr></thead>
+          <tbody>${licRows}</tbody>
+        </table>
+        <h2>Real Estate Leads (${reClients.length})</h2>
+        <table>
+          <thead><tr><th>Client</th><th>Phone</th><th>Property</th><th>Location</th><th>Budget</th><th>Stage</th><th>Follow-up</th></tr></thead>
+          <tbody>${reRows}</tbody>
+        </table>
+      `;
+      window.print();
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV(type) {
+      const rows = type === 're' ? reClients : licClients;
+      if (!rows.length) { showToast('No records to export.'); return; }
+      const headers = type === 're'
+        ? ['Name','Phone','Category','Property','Location','Budget','Stage','Source','Follow-up Date','Notes']
+        : ['Name','Phone','Policy No','Plan','Premium','Mode','Due Date','Sum Assured','Notes'];
+      const keys = type === 're'
+        ? ['name','phone','leadType','propType','location','budget','status','source','followUp','notes']
+        : ['name','phone','policyNo','plan','premium','mode','dueDate','sumAssured','notes'];
+
+      const csv = [
+        headers.join(','),
+        ...rows.map(r => keys.map(k => `"${String(r[k] ?? '').replace(/"/g, '""')}"`).join(','))
+      ].join('\n');
+
+      downloadFile(csv, `Dinkar_${type === 're' ? 'RealEstate' : 'LIC'}_${todayStr()}.csv`, 'text/csv;charset=utf-8;');
+      showToast('CSV downloaded for Google Sheets!');
+    }
+
+    function downloadBackupJSON() {
+      settings.lastBackup = new Date().toLocaleString('en-IN');
+      localStorage.setItem(STORAGE_KEY_SET, JSON.stringify(settings));
+      applySettingsToUI();
+      const payload = { settings, reClients, licClients, exportedAt: new Date().toISOString() };
+      downloadFile(JSON.stringify(payload, null, 2), `Dinkar_CRM_Backup_${todayStr()}.json`, 'application/json');
+      showToast('Full backup saved!');
+    }
+
+    function restoreBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.reClients)) reClients = data.reClients;
+          if (Array.isArray(data.licClients)) licClients = data.licClients;
+          if (data.settings) {
+            settings = { ...settings, ...data.settings };
+            localStorage.setItem(STORAGE_KEY_SET, JSON.stringify(settings));
+            applySettingsToUI();
+          }
+          saveData();
+          renderAll();
+          showToast('Backup restored!');
+        } catch (err) {
+          alert('Invalid backup file.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    ['entryModal', 'cardModal', 'actionSheetModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', function(e) {
+        if (e.target === this) this.classList.remove('open');
+      });
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
